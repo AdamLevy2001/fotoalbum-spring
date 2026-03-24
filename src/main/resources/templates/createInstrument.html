@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Instrument</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="form-box">
+    <h1>Create a New Instrument</h1>
+
+    <form th:action="@{/saveCreateInstrument}" method="post" class="create-form">
+        <label for="brand">Name:</label>
+        <input type="text" id="brand" name="brand" placeholder="Enter instrument brand" required>
+
+        <label for="modelyear">Modelyear:</label>
+        <input type="number" id="modelyear" name="modelyear" placeholder="Enter modelyear" required>
+
+        <label for="type">Type:</label>
+        <input type="text" id="type" name="type" placeholder="Enter instrument type" required>
+
+        <label for="colour">Color:</label>
+        <input type="text" id="colour" name="colour" placeholder="Enter instrument color" required>
+
+        <label for="image">Image filename:</label>
+        <input type="text" id="image" name="image" placeholder="Enter image filename" required>
+
+        <button type="submit" class="btn">Create Instrument</button>
+    </form>
+</div>
+
+</body>
+</html>

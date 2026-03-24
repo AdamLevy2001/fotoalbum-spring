@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Instrument</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<h1 th:text="${instrument.brand}">Instrument</h1>
+
+<img th:src="@{'/img/' + ${instrument.image}}" alt="Instrument">
+
+<p><strong>ID:</strong> <span th:text="${instrument.id}"></span></p>
+<p><strong>Brand:</strong> <span th:text="${instrument.brand}"></span></p>
+<p><strong>Modelyear:</strong> <span th:text="${instrument.modelyear}"></span></p>
+<p><strong>Type:</strong> <span th:text="${instrument.type}"></span></p>
+<p><strong>Colour:</strong> <span th:text="${instrument.colour}"></span></p>
+
+<a th:href="@{/}">Tilbage til fotoalbum</a>
+
+</body>
+</html>

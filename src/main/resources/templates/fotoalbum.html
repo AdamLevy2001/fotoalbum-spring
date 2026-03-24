@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fotoalbum</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="container">
+    <div class="square" th:each="instrument : ${instrumentList}">
+        <img th:src="@{'/img/' + ${instrument.image}}" alt="Instrument Image" />
+
+        <div>
+            <label>ID:</label>
+            <span th:text="${instrument.id}">ID</span>
+        </div>
+
+        <div>
+            <label>Brand:</label>
+            <span th:text="${instrument.brand}">Brand</span>
+        </div>
+
+        <div>
+            <label>Modelyear:</label>
+            <span th:text="${instrument.modelyear}">Modelyear</span>
+        </div>
+
+        <div>
+            <label>Type:</label>
+            <span th:text="${instrument.type}">Type</span>
+        </div>
+
+        <div>
+            <label>Colour:</label>
+            <span th:text="${instrument.colour}">Colour</span>
+        </div>
+    </div>
+</div>
+
+<div class="buttons">
+    <div class="modify-forms">
+        <a th:href="@{/getCreateInstrument}" class="btn">Create</a>
+
+        <form th:action="@{/showInstrument}" method="get" class="modify-form">
+            <input type="number" name="id" placeholder="Enter Instrument ID to read" required>
+            <button type="submit" class="btn">Read</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
